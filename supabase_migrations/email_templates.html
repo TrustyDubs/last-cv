@@ -1,0 +1,184 @@
+<!-- -------------------------- ---------- -------------------------- -->
+<!-- -------------------------- MAGIC LINK -------------------------- -->
+<!-- -------------------------- ---------- -------------------------- -->
+
+<div style="text-align: center; font-family: arial, sans-serif; background-color: #000000; color: #ffffff; padding: 20px;">
+    <h1 style="color: #ffffff; font-size: 32px; margin-bottom: 10px;">Magic Link for Joju</h1>
+    <a href="www.joju.app" style="text-decoration: none;">
+        <img src="https://www.joju.app/Joju_LogoType_Neon_Simple_White_NoPadding.png" alt="Joju Logo" style="width: 500px; max-width: 100%; height: auto; display: block; margin: 0 auto;">
+    </a>
+    
+    <hr style="border: none; border-top: 1px solid #333333; margin: 20px 0;">
+    
+    <p style="color: #ffffff; font-size: 16px; margin: 10px 0;">A login link was requested for the user account: {{ .Email }}</p>
+    <p style="color: #ffffff; font-size: 16px; margin: 10px 0;">Follow this link to login to Joju:</p>
+    <div style="background-color: #1a1a1a; border: 2px solid #333333; border-radius: 8px; padding: 20px; margin: 20px auto; max-width: 300px;">
+        <p style="color: #ffffff; font-size: 16px; margin: 10px 0;">Direct Link: {{ .ConfirmationURL }}</p>
+    
+        <p style="color: #ffffff; font-size: 16px; margin: 10px 0;">This link will work for 15 minutes before you will have to sign in again to request another magic link.</p>
+    
+    </div>
+    
+    <hr style="border: none; border-top: 1px solid #333333; margin: 40px 0;">
+    
+    <h6 style="color: #808080; font-size: 14px; margin: 10px 0;">Login token: {{ .Token }}</h6>
+</div>
+
+<!-- -------------------------- ---------- -------------------------- -->
+<!-- ------- OTP CODE + MAGIC LINK EMAIL TEMPLATE ------- -->
+<!-- -------------------------- ---------- -------------------------- -->
+
+<div style="text-align: center; font-family: arial, sans-serif; background-color: #000000; color: #ffffff; padding: 20px;">
+    <h1 style="color: #ffffff; font-size: 32px; margin-bottom: 10px;">Sign in to Joju</h1>
+       
+    <hr style="border: none; border-top: 1px solid #333333; margin: 20px 0;">
+    
+    <p style="color: #ffffff; font-size: 16px; margin: 10px 0;">
+        A sign-in was requested for: <strong style="color: #ffffff;">{{ .Email }}</strong>
+    </p>
+    <br>
+    <p style="color: #ffffff; font-size: 16px; margin: 10px 0;">Enter this 6-digit code in Joju to sign in:</p>
+
+    <div style="background-color: #1a1a1a; border: 2px solid #333333; border-radius: 8px; padding: 20px; margin: 20px auto; max-width: 300px;">
+        <div style="font-size: 36px; font-weight: bold; letter-spacing: 10px; color: #00ff88; font-family: 'Courier New', monospace;">{{ .Token }}</div>
+    </div>
+    <p style="color: #808080; font-size: 14px; margin: 10px 0;">This code expires in 15 minutes</p>
+    
+    <hr style="border: none; border-top: 1px solid #333333; margin: 40px 0;">
+    
+    <p style="color: #ffffff; font-size: 16px; margin: 10px 0;">Or click here to sign in instantly:</p>
+    <a href="{{ .ConfirmationURL }}" style="background-color: #ffffff; color: #000000; border-radius: 8px; display: inline-block; cursor: pointer; font-size: 16px; font-weight: bold; padding: 16px 32px; border: none; text-decoration: none; margin: 20px 0;">
+        Sign in to Joju
+    </a>
+    <p style="color: #808080; font-size: 14px; margin: 10px 0;">This link expires in 15 minutes</p>
+    
+    <hr style="border: none; border-top: 1px solid #333333; margin: 40px 0;">
+    
+    <a href="https://www.joju.app" style="text-decoration: none;">
+        <img src="https://www.joju.app/Joju_LogoType_Neon_Simple_White_NoPadding.png" alt="Joju Logo" style="width: 400px; max-width: 100%; height: auto; display: block; margin: 0 auto;">
+    </a>
+
+    <p style="color: #666666; font-size: 12px; margin: 20px 0;">
+        If you didn't request this email, you can safely ignore it.
+    </p>
+</div>
+
+
+
+
+
+<!-- -------------------------- ---------- -------------------------- -->
+<!-- -------------------------- MAGIC LINK -------------------------- -->
+<!-- -------------------------- ---------- -------------------------- -->
+
+<style>
+    body {text-align: center; font-family: arial; background-color: black; color: white;}
+    h5 {color: gray;}
+    h6 {color: dimgray;}
+    p {color: white;}
+    div {}
+    .button {
+        background-color: white;
+        border-radius: 8px;
+        display: inline-block;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 16px 32px;
+        border: none;
+    }
+    </style>
+    
+    <div>
+    <h1>Magic Link for Joju</h1>
+    <a href="www.joju.app">
+        <img src="https://www.joju.app/Joju_LogoType_Neon_Simple_White_NoPadding.png" alt="Joju Logo" style="width:500px;">
+    </a>
+    
+    <hr>
+    
+    <p>A login link was requested for the user account: {{ .Email }}</p>
+    <p>Follow this link to login to Joju:</p>
+    <div>
+        <p>Direct Link: {{ .ConfirmationURL }}</p>
+    
+        <p>This link will work for 15 minutes before you will have to sign in again to request another magic link.</p>
+    
+    </div>
+    
+    <hr>
+    
+    <h6>Login token: {{ .Token }}</h6>
+    </div>
+
+<!-- -------------------------- ---------- -------------------------- -->
+<!-- ------- OTP CODE + MAGIC LINK EMAIL TEMPLATE ------- -->
+<!-- -------------------------- ---------- -------------------------- -->
+
+<style>
+    body {text-align: center; font-family: arial; background-color: black; color: white;}
+    h5 {color: gray;}
+    h6 {color: dimgray;}
+    p {color: white;}
+    .button {
+        background-color: white;
+        color: black;
+        border-radius: 8px;
+        display: inline-block;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 16px 32px;
+        border: none;
+        text-decoration: none;
+        margin: 20px 0;
+    }
+    .code-box {
+        background-color: #1a1a1a;
+        border: 2px solid #333;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px auto;
+        max-width: 300px;
+    }
+    .otp-code {
+        font-size: 36px;
+        font-weight: bold;
+        letter-spacing: 10px;
+        color: #00ff88;
+        font-family: monospace;
+    }
+</style>
+
+<div>
+    <h1>Sign in to Joju</h1>
+       
+    <hr>
+    
+    <p>A sign-in was requested for: <strong>{{ .Email }}</strong></p>
+    <br>
+    <p>Enter this 6-digit code in Joju to sign in:</p>
+
+    <div class="code-box">
+        <div class="otp-code" style="font-size: 36px; font-weight: bold;">{{ .Token }}</div>
+    </div>
+    <p style="color: gray; font-size: 14px;">This code expires in 15 minutes</p>
+    
+    <hr style="margin: 40px 0;">
+    
+    <p>Or click here to sign in instantly:</p>
+    <a href="{{ .ConfirmationURL }}" class="button">
+        Sign in to Joju
+    </a>
+    <h4 style="color: gray; font-size: 14px;">This link expires in 15 minutes</h4>
+    
+    <hr>
+    
+    <a href="https://www.joju.app">
+        <img src="https://www.joju.app/Joju_LogoType_Neon_Simple_White_NoPadding.png" alt="Joju Logo" style="width:400px;">
+    </a>
+
+    <p style="color: gray; font-size: 12px;">
+        If you didn't request this email, you can safely ignore it.
+    </p>
+</div>

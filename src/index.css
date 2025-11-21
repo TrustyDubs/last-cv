@@ -1,0 +1,207 @@
+@import url('/poppins.css');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Matrix font for background animation */
+@font-face {
+  font-family: 'JojuOne';
+  src: url('/fonts/JojuOne.ttf') format('truetype');
+  font-weight: regular;
+  font-style: regular;
+  font-display: swap;
+}
+
+:root {
+  --font-matrix: 'JojuOne';
+}
+ 
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+ 
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+ 
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+ 
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+ 
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 23.1%;
+ 
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+ 
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --default: 0 0% 76%;
+    --default-foreground: 0 0% 76%;
+
+    --inactive: 0 0% 34%;
+
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+ 
+    --radius: 0.5rem;
+  }
+ 
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+ 
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+ 
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+ 
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+ 
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+ 
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 55.0%;
+ 
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+ 
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --default: 0 0% 76%;
+    --inactive: 0 0% 34%;
+ 
+    --border: 0 0% 13%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+  }
+
+  .tron {
+    --background: 220 50% 3%;
+    --foreground: 195 100% 60%;
+ 
+    --card: 220 50% 5%;
+    --card-foreground: 195 100% 60%;
+ 
+    --popover: 220 50% 3%;
+    --popover-foreground: 195 100% 60%;
+ 
+    --primary: 195 100% 50%;
+    --primary-foreground: 220 50% 3%;
+ 
+    --secondary: 260 100% 60%;
+    --secondary-foreground: 220 50% 3%;
+ 
+    --muted: 220 50% 8%;
+    --muted-foreground: 195 70% 50%;
+ 
+    --accent: 260 100% 60%;
+    --accent-foreground: 220 50% 3%;
+ 
+    --destructive: 10 80% 50%;
+    --destructive-foreground: 210 40% 98%;
+ 
+    --border: 195 100% 40%;
+    --input: 195 90% 30%;
+    --ring: 195 100% 60%;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Custom CV layout styles */
+  .cv-container {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-12;
+  }
+  
+  .cv-section {
+    @apply border-t border-border pt-8;
+  }
+  
+  .cv-section-title {
+    @apply text-xl font-medium mb-6;
+  }
+  
+  .cv-item {
+    @apply grid grid-cols-1 md:grid-cols-[1000px_1fr] gap-4;
+  }
+  
+  .cv-item-year {
+    @apply text-sm text-muted-foreground font-medium;
+  }
+  
+  .cv-item-heading {
+    @apply text-base font-medium;
+  }
+  
+  /* Animation classes */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  /* Add transition for spacing */
+  .transition-spacing {
+    transition-property: margin, padding;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+  
+  /* Add consistent transition for hover elements */
+  .group-hover\:opacity-100 {
+    transition-timing-function: ease-in;
+    transition-duration: 300ms;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Remove Tron theme special effects */
+  /* Removed all Tron-related styles */
+
+  /* Base styles for the sticky toolbar */
+  .sticky-toolbar {
+    @apply fixed bottom-8 left-8 right-8 z-10;
+  }
+  
+  .sticky-toolbar .toolbar-item {
+    @apply flex justify-center items-center w-12 h-12 rounded-full bg-background hover:bg-background-dark transition-colors duration-200;
+  }
+  
+  .sticky-toolbar .toolbar-item svg {
+    @apply w-6 h-6 text-foreground;
+  }
+  
+  .sticky-toolbar .toolbar-item:hover svg {
+    @apply text-foreground-dark;
+  }
+}
+
+/* Add dark mode transition */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
